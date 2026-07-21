@@ -3,26 +3,30 @@ import ProjectCard from "./ProjectCard";
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 max-w-7xl mx-auto px-6 relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl -z-10" />
+    <section id="projects" className="py-24 max-w-7xl mx-auto px-6 md:px-12 relative overflow-hidden">
+      {/* Background radial glow */}
+      <div className="absolute top-1/4 right-0 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl -z-10" />
 
       <div className="space-y-16">
-        {/* Header */}
-        <div className="space-y-4 animate-fade-in-up">
+        {/* Section Title */}
+        <div className="space-y-4 text-left animate-fade-in-up">
           <h2 className="text-5xl md:text-6xl font-bold">
             Featured <span className="gradient-text">Projects</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl">
-            Showcase of production-grade applications with emphasis on scalability, security, and user experience.
+            A showcase of production-ready SaaS systems engineered for scale, usability, and robust performance.
           </p>
-          <div className="h-1 w-20 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full" />
+          <div className="h-1.5 w-20 bg-gradient-to-r from-cyan-400 to-violet-500 rounded-full" />
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
+        {/* Projects Grid - Balanced 3 Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, i) => (
-            <div key={project.id} className="animate-fade-in-up" style={{ animationDelay: `${i * 0.1}s` }}>
+            <div
+              key={project.id}
+              className="animate-fade-in-up"
+              style={{ animationDelay: `${i * 0.15}s` }}
+            >
               <ProjectCard project={project} />
             </div>
           ))}

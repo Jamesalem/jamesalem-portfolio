@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,7 +8,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 30);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -25,47 +24,50 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed w-full top-0 z-50 transition-all duration-300 ${
+      className={`fixed w-full left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-slate-950/95 backdrop-blur-md border-b border-slate-800 shadow-lg"
-          : "bg-transparent"
+          ? "py-3 bg-slate-950/60 backdrop-blur-xl border-b border-slate-800/40 shadow-2xl shadow-cyan-950/10"
+          : "py-6 bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 md:px-12">
         {/* Logo */}
         <a
           href="#"
-          className="font-bold text-2xl bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent hover:from-blue-300 hover:to-blue-500 transition-all duration-300"
+          className="relative font-bold text-2xl tracking-wider transition-all duration-300 group"
         >
-          JA
+          <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-500 bg-clip-text text-transparent group-hover:brightness-110 transition-all">
+            JA
+          </span>
+          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full" />
         </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex space-x-1">
+        {/* Desktop Navigation Links */}
+        <div className="hidden md:flex items-center space-x-1 glass px-6 py-2 rounded-full border border-slate-800/60">
           {navLinks.map((link, i) => (
             <a
               key={i}
               href={link.href}
-              className="text-slate-300 hover:text-blue-400 px-4 py-2 rounded-lg transition-all duration-300 hover:bg-blue-500/10 relative group"
+              className="text-slate-300 hover:text-cyan-400 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 hover:bg-slate-800/30 relative group"
             >
               {link.label}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-blue-600 group-hover:w-full transition-all duration-300" />
+              <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-cyan-400 group-hover:w-1/2 transition-all duration-300 rounded-full" />
             </a>
           ))}
         </div>
 
-        {/* CTA Button */}
+        {/* Action Button */}
         <a
           href="#contact"
-          className="hidden md:inline-block bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25"
+          className="hidden md:inline-flex items-center justify-center bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 hover:text-slate-950 px-6 py-2 rounded-full font-semibold text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)]"
         >
-          Let's Talk
+          Let&apos;s Talk
         </a>
 
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-slate-300 hover:text-blue-400 transition-colors duration-300"
+          className="md:hidden p-2 rounded-full glass border border-slate-800/50 text-slate-300 hover:text-cyan-400 transition-all"
           aria-label="Toggle menu"
         >
           <svg
@@ -86,16 +88,16 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Navigation Dropdown */}
       {isOpen && (
-        <div className="md:hidden bg-slate-950/95 backdrop-blur-md border-b border-slate-800 animate-fade-in-down">
-          <div className="flex flex-col space-y-1 px-6 py-4">
+        <div className="md:hidden fixed top-[72px] left-6 right-6 p-6 rounded-2xl glass border border-slate-800/60 shadow-2xl animate-fade-in-down">
+          <div className="flex flex-col space-y-3">
             {navLinks.map((link, i) => (
               <a
                 key={i}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="text-slate-300 hover:text-blue-400 px-4 py-2 rounded-lg transition-all duration-300 hover:bg-blue-500/10"
+                className="text-slate-300 hover:text-cyan-400 px-4 py-2.5 rounded-xl transition-all duration-300 hover:bg-slate-800/40 text-base font-medium"
               >
                 {link.label}
               </a>
@@ -103,9 +105,9 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={() => setIsOpen(false)}
-              className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 text-center mt-2"
+              className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 px-4 py-3 rounded-xl font-bold transition-all text-center mt-3 shadow-[0_0_15px_rgba(6,182,212,0.3)]"
             >
-              Let's Talk
+              Let&apos;s Talk
             </a>
           </div>
         </div>

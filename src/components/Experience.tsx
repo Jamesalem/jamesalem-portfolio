@@ -4,62 +4,79 @@ import { experiences } from '@/data/experience';
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 max-w-7xl mx-auto px-6 relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl -z-10" />
+    <section id="experience" className="py-24 max-w-7xl mx-auto px-6 md:px-12 relative overflow-hidden">
+      {/* Ambient background blur */}
+      <div className="absolute top-10 left-10 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl -z-10" />
 
       <div className="space-y-16">
-        {/* Header */}
-        <div className="space-y-4 animate-fade-in-up">
+        {/* Section Header */}
+        <div className="space-y-4 text-left animate-fade-in-up">
           <h2 className="text-5xl md:text-6xl font-bold">
             Professional <span className="gradient-text">Experience</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl">
-            Building scalable systems and leading teams through innovation and technical excellence.
+            Building scalable SaaS platforms and orchestrating full-stack applications with engineering precision.
           </p>
-          <div className="h-1 w-20 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full" />
+          <div className="h-1.5 w-20 bg-gradient-to-r from-cyan-400 to-violet-500 rounded-full" />
         </div>
 
-        {/* Timeline */}
-        <div className="space-y-6 relative">
-          {/* Timeline Line */}
-          <div className="absolute left-0 md:left-12 w-1 h-full bg-gradient-to-b from-blue-500/50 via-blue-500/25 to-transparent rounded-full" />
+        {/* Timeline container */}
+        <div className="space-y-12 relative">
+          {/* Vertical central tracking line */}
+          <div className="absolute left-4 md:left-12 top-2 w-0.5 h-full bg-gradient-to-b from-cyan-500/40 via-violet-500/20 to-transparent rounded-full" />
 
           {experiences.map((exp, i) => (
             <div
               key={exp.id}
-              className="ml-0 md:ml-32 animate-fade-in-up"
-              style={{ animationDelay: `${i * 0.1}s` }}
+              className="pl-12 md:pl-28 relative group animate-fade-in-up"
+              style={{ animationDelay: `${i * 0.15}s` }}
             >
-              <div className="relative">
-                {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-[-53px] top-6 w-6 h-6 rounded-full bg-gradient-to-r from-blue-400 to-blue-600 border-4 border-slate-950 shadow-lg shadow-blue-500/50 group-hover:shadow-blue-500/75 transition-all duration-300" />
+              {/* Timeline Indicator Node */}
+              <div className="absolute left-2.5 md:left-10.5 top-7 w-3.5 h-3.5 rounded-full bg-slate-950 border-2 border-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.5)] group-hover:scale-125 group-hover:border-violet-400 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.8)] transition-all duration-300 z-10" />
 
-                {/* Experience Card */}
-                <div className="glass p-8 rounded-2xl border border-slate-700/50 hover:border-blue-500/50 transition-all duration-500 group hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/20">
-                  {/* Header */}
-                  <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 mb-2">
-                    <h3 className="text-2xl font-bold text-slate-50 group-hover:text-blue-400 transition-colors duration-300">
+              {/* Glass Card */}
+              <div className="glass p-8 rounded-3xl border border-slate-800/80 hover:border-cyan-500/30 shadow-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-cyan-950/10 relative overflow-hidden">
+                
+                {/* Header Information */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                  <div>
+                    <h3 className="text-xl md:text-2xl font-extrabold text-slate-50 group-hover:text-cyan-400 transition-colors duration-300">
                       {exp.title}
                     </h3>
-                    <span className="inline-flex px-3 py-1 bg-blue-500/10 text-blue-300 rounded-full text-sm border border-blue-500/30 w-fit">
-                      {exp.duration}
-                    </span>
+                    <p className="text-base font-semibold text-slate-400 mt-1">
+                      {exp.company}
+                    </p>
                   </div>
+                  <span className="inline-flex px-4 py-1.5 bg-slate-950 border border-slate-800 rounded-full text-xs font-semibold text-cyan-400 tracking-wider w-fit h-fit shadow-inner">
+                    {exp.duration}
+                  </span>
+                </div>
 
-                  {/* Company */}
-                  <p className="text-lg font-semibold bg-gradient-to-r from-blue-400 to-blue-300 bg-clip-text text-transparent mb-4">
-                    {exp.company}
-                  </p>
-
-                  {/* Description */}
-                  <p className="text-slate-300 leading-relaxed text-base group-hover:text-slate-200 transition-colors duration-300">
+                {/* Flat Description if exists */}
+                {exp.description && (
+                  <p className="text-slate-300 leading-relaxed text-sm md:text-base mb-4">
                     {exp.description}
                   </p>
+                )}
 
-                  {/* Hover Accent */}
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-blue-500/10 to-transparent rounded-bl-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-                </div>
+                {/* Achievements List */}
+                {exp.bullets && exp.bullets.length > 0 && (
+                  <ul className="space-y-3.5">
+                    {exp.bullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start gap-3 text-slate-300 text-sm md:text-base leading-relaxed">
+                        <span className="text-cyan-400 mt-1.5 flex-shrink-0">
+                          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {/* Decorative Ambient Background Radial shine */}
+                <div className="absolute -top-12 -right-12 w-40 h-40 bg-gradient-to-br from-cyan-500/10 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
               </div>
             </div>
           ))}

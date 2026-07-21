@@ -6,6 +6,7 @@ export interface Project {
   solution: string;
   technologies: string[];
   githubUrl?: string;
+  liveUrl?: string;
   image?: string;
 }
 
@@ -19,5 +20,6 @@ export interface Experience {
   title: string;
   company: string;
   duration: string;
-  description: string;
+  description?: string;
+  bullets?: string[];
 }

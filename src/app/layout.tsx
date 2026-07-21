@@ -21,7 +21,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-slate-950 text-slate-50 antialiased">
+      <body className="bg-slate-950 text-slate-50 antialiased relative min-h-screen">
+        {/* Fixed Premium Background Systems */}
+        <div className="fixed inset-0 grid-bg -z-20 pointer-events-none" />
+        <div className="fixed inset-0 radial-mesh -z-20 pointer-events-none" />
+        
         {children}
         <Analytics />
         <SpeedInsights />
