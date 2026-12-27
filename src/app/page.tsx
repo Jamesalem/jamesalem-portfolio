@@ -3,7 +3,6 @@ import Systems from '@/components/Systems'
 import { certificates, experience, nav, openSource, services, site } from '@/data/site'
 import portrait from '@/images/iyanuoluwa-akeju.webp'
 import jamesalemLtd from '@/images/jamesalem-ltd.webp'
-import swapnaija from '@/images/swapnaija.webp'
 
 const person = {
   '@context': 'https://schema.org',
@@ -97,35 +96,26 @@ export default function Home() {
                 </p>
               </div>
             </article>
-            <div className="projects">
-              <article>
-                <a href="https://www.swapnaija.com">
-                  <Image
-                    src={swapnaija}
-                    alt="The SwapNaija home page"
-                    sizes="(max-width: 700px) 100vw, 580px"
-                  />
-                </a>
-                <p className="kind">Client website</p>
-                <h3>
-                  <a href="https://www.swapnaija.com">SwapNaija</a>
-                </h3>
-                <p>A landing page built to load fast and turn visitors into enquiries.</p>
-              </article>
-              <article>
-                <a href={site.company}>
-                  <Image
-                    src={jamesalemLtd}
-                    alt="The Jamesalem Ltd home page"
-                    sizes="(max-width: 700px) 100vw, 580px"
-                  />
-                </a>
+            <article className="feature">
+              <a className="feature-shot" href={site.company}>
+                <Image
+                  src={jamesalemLtd}
+                  alt="The Jamesalem Ltd home page"
+                  sizes="(max-width: 899px) 100vw, 600px"
+                />
+              </a>
+              <div>
                 <p className="kind">Company website and client area</p>
                 <h3>
                   <a href={site.company}>jamesalem.com</a>
                 </h3>
-                <p>Visitors send an enquiry or book a call, then sign in to follow it.</p>
-              </article>
+                <p>
+                  The site for Jamesalem Ltd. Visitors send an enquiry or book a call, then sign in to
+                  follow it.
+                </p>
+              </div>
+            </article>
+            <div className="projects">
               <article>
                 <p className="kind">Website</p>
                 <h3>EduCare</h3>
