@@ -1,5 +1,6 @@
 // Every fact shown on the site lives here. The wording follows the LinkedIn
-// profile, so change both together.
+// profile, so change both together. Only software work belongs here: leave out
+// other jobs, degrees and certificates even where LinkedIn lists them.
 
 export const site = {
   url: 'https://www.jamesalem.dev',
@@ -124,19 +125,10 @@ export const experience = [
   },
 ]
 
-export const education = [
-  {
-    title: 'MA, Health and Social Care Leadership',
-    detail: 'Bishop Grosseteste University, 2026. Distinction',
-  },
-  { title: 'BSc, Microbiology', detail: 'University of Ilorin, 2023' },
-]
-
 export const certificates = [
   { title: 'Claude Code 101', detail: 'Anthropic, 2026' },
-  { title: 'GDPR Data Protection, Level 5', detail: 'Apex Learning, 2026' },
-  { title: 'Google Project Management', detail: 'Google, 2025' },
   { title: 'Foundational C#', detail: 'freeCodeCamp with Microsoft, 2025' },
+  { title: 'Full-Stack Web Development Bootcamp', detail: 'Udemy, 2024' },
 ]
 
 export const skills = [

@@ -3,7 +3,6 @@ import AnswerSheet from '@/components/AnswerSheet'
 import PracticeQuestion from '@/components/PracticeQuestion'
 import {
   certificates,
-  education,
   experience,
   nav,
   openSource,
@@ -197,17 +196,6 @@ export default function Home() {
                 <div key={area}>
                   <dt>{area}</dt>
                   <dd>{list}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div>
-            <h3>Education</h3>
-            <dl>
-              {education.map(({ title, detail }) => (
-                <div key={title}>
-                  <dt>{title}</dt>
-                  <dd>{detail}</dd>
                 </div>
               ))}
             </dl>

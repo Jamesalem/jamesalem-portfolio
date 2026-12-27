@@ -148,7 +148,7 @@ figcaption { margin-top: 0.75rem; font-size: 0.9375rem; }
   .repo-links { justify-content: flex-end; }
   .repo-links a { padding-block: 0; }
   .jobs li { grid-template-columns: 16rem 1fr; }
-  .record { grid-template-columns: 1.3fr 1fr 1fr; }
+  .record { grid-template-columns: 1.3fr 1fr; }
 }
 @media (min-width: 960px) {
   .hero-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
