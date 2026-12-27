@@ -5,9 +5,9 @@
 export const site = {
   url: 'https://www.jamesalem.dev',
   name: 'Iyanuoluwa Akeju',
-  title: 'Iyanuoluwa Akeju, founder and software engineer',
+  title: 'Iyanuoluwa Akeju, full-stack and AI engineer',
   description:
-    'Founder and director of Jamesalem Ltd, and the engineer behind CBTPracticon, online exams and practice for schools and tutorial centres.',
+    'Full-stack and AI engineer, and founder of Jamesalem Ltd. I design, build and run web apps, mobile apps and AI systems.',
   email: 'founder@jamesalem.com',
   linkedin: 'https://www.linkedin.com/in/iyanuoluwa-akeju/',
   github: 'https://github.com/Jamesalem',
@@ -16,51 +16,69 @@ export const site = {
 }
 
 export const nav = [
-  { label: 'CBTPracticon', href: '#cbtpracticon' },
   { label: 'Work', href: '#work' },
+  { label: 'Open source', href: '#open-source' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ]
 
-export const answers = [
+// Drawn in the opening panel. Each row passes work down to the next one, and
+// every part named here was checked against the code.
+export const systems = [
   {
-    letter: 'A',
-    label: 'The founder of a software company',
-    note: 'True, but not the whole answer. I founded Jamesalem Ltd, a UK software company, in December 2026.',
+    name: 'CBTPracticon',
+    note: 'An online testing platform. Opens 29 January 2027.',
+    rows: [
+      [
+        { part: 'Web app', tech: 'React' },
+        { part: 'Mobile app', tech: 'React Native' },
+      ],
+      [{ part: 'Server', tech: 'Node.js, Express, Socket.IO' }],
+      [
+        { part: 'Database', tech: 'PostgreSQL' },
+        { part: 'AI services', tech: 'Python, FastAPI' },
+      ],
+    ],
   },
   {
-    letter: 'B',
-    label: 'The engineer who writes the code',
-    note: 'True, but not the whole answer. I designed and built CBTPracticon end to end.',
+    name: 'EvalPulse',
+    note: 'Compares language models on quality and cost. Open source.',
+    rows: [
+      [{ part: 'Dashboard and API', tech: 'React, Go' }],
+      [{ part: 'Job queue', tech: 'Redis Streams' }],
+      [{ part: 'Workers', tech: 'Go' }],
+      [{ part: 'Models', tech: 'Gemini, OpenAI, Claude, Ollama' }],
+    ],
   },
   {
-    letter: 'C',
-    label: 'Someone careful about AI in education',
-    note: 'True, but not the whole answer. I want clear limits by age, and a person making the decisions that matter.',
-  },
-  {
-    letter: 'D',
-    label: 'All of the above',
-    note: 'Correct. Engineer first, founder since December 2026, and careful about both.',
+    name: 'SyncPulse',
+    note: 'A shared canvas that keeps working offline. Open source.',
+    rows: [
+      [{ part: 'Canvas', tech: 'TypeScript, PixiJS' }],
+      [{ part: 'Shared document', tech: 'Yjs' }],
+      [
+        { part: 'Copy on the device', tech: 'IndexedDB' },
+        { part: 'Sync server', tech: 'Node.js, WebSockets' },
+      ],
+    ],
   },
 ]
 
-export const rules = [
+export const services = [
   {
-    title: 'A teacher has the last word',
-    text: 'When a learner is under 18, a mark suggested by AI does not count until a teacher accepts it.',
+    title: 'Full-stack engineering',
+    text: 'Web and mobile products, from the interface to the API and the database behind it.',
+    tools: 'React, Next.js, React Native, TypeScript, Node.js, Express, PostgreSQL, Redis, MongoDB',
   },
   {
-    title: 'A lost connection does not lose the work',
-    text: 'Answers stay on the learner’s device until they can be sent.',
+    title: 'AI engineering',
+    text: 'Features built on language models, with testing, limits and a person in control where it matters.',
+    tools: 'Python, FastAPI, retrieval (RAG), agent workflows, evaluation, guardrails',
   },
   {
-    title: 'Young people start protected',
-    text: 'Under-18 accounts begin with the most private settings.',
-  },
-  {
-    title: 'A camera check is explained first',
-    text: 'It looks for whether a face is present. It does not recognise who someone is.',
+    title: 'Cloud and delivery',
+    text: 'Packaging, releasing and running software so that changes reach users safely.',
+    tools: 'Google Cloud, AWS, Azure, Docker, CI/CD',
   },
 ]
 
@@ -73,7 +91,7 @@ export const openSource = [
   },
   {
     name: 'FlowPulse',
-    text: 'Runs business workflows with AI steps, and stops for a person to approve the risky ones. Every step goes into a hash-chained audit log.',
+    text: 'A workflow engine that stops for a person to approve risky steps and keeps a hash-chained audit log. Its AI step is simulated in this version.',
     stack: 'TypeScript, Next.js, PostgreSQL, Redis',
     code: 'https://github.com/Jamesalem/flow-pulse',
     demo: 'https://flow-pulse-rouge.vercel.app',
@@ -129,12 +147,4 @@ export const certificates = [
   { title: 'Claude Code 101', detail: 'Anthropic, 2026' },
   { title: 'Foundational C#', detail: 'freeCodeCamp with Microsoft, 2025' },
   { title: 'Full-Stack Web Development Bootcamp', detail: 'Udemy, 2024' },
-]
-
-export const skills = [
-  { area: 'Web and mobile', list: 'React, Next.js, React Native, TypeScript, Tailwind CSS' },
-  { area: 'Server', list: 'Node.js, Express, Python (FastAPI, Flask), REST APIs, WebSockets' },
-  { area: 'Data', list: 'PostgreSQL, Redis, MongoDB' },
-  { area: 'Cloud', list: 'Google Cloud, AWS, Azure, Docker, CI/CD' },
-  { area: 'AI', list: 'Retrieval (RAG), agent workflows, evaluation and guardrails' },
 ]
